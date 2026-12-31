@@ -2,13 +2,13 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Koban Quest: anime savings goal tracker</title>
+<title>Koban Quest — Save a little, dream a lot</title>
 <meta name="description" content="Free anime-themed savings tracker. Set a money goal, log each saving and see how much is left every week.">
 <link rel="canonical" href="__SITE__/">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
-<meta name="theme-color" content="#1b1140">
+<meta name="theme-color" content="#090711">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Koban Quest: anime savings goal tracker">
 <meta property="og:description" content="Free anime-themed savings tracker. Set a money goal, log each saving and see how much is left every week.">
@@ -18,37 +18,35 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Koban Quest","url":"__SITE__/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;color:#fff;font:500 16px "M PLUS Rounded 1c",system-ui,sans-serif;background:linear-gradient(#1b1140,#5b2a86 55%,#e0699b) fixed}
-.wrap{max-width:480px;margin:auto;padding:20px 16px;position:relative}
-header{display:flex;gap:12px;align-items:center}h1{margin:0;font-weight:800}
-.bubble,main,li{background:#ffffff1f;border:1px solid #ffffff40;border-radius:18px;padding:14px;backdrop-filter:blur(8px)}
-input,button{font:inherit;border:0;border-radius:12px;padding:10px;margin:4px 0}input{width:8em}
-button{background:#ffd34d;color:#2b1650;font-weight:800;cursor:pointer}#add{width:100%;font-size:1.2rem;box-shadow:0 4px #b8860b}
-progress{width:100%;height:16px;accent-color:#ff8fc0}ul{list-style:none;padding:0}li{margin:8px 0}
-.petal{position:fixed;top:-20px;width:12px;height:9px;background:#ffb7d5;border-radius:80% 0;animation:fall 11s linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.petal{display:none}}
-</style></head><body>
-<i class="petal" style="left:8%;animation-delay:0s"></i><i class="petal" style="left:27%;animation-delay:4s"></i><i class="petal" style="left:49%;animation-delay:7s"></i><i class="petal" style="left:68%;animation-delay:2s"></i><i class="petal" style="left:88%;animation-delay:5s"></i>
-<div class="wrap">
-<header><img src="/logo.svg" alt="Koban Quest lucky cat logo" width="72" height="72"><h1>Koban Quest</h1></header>
-<p class="bubble" id="say">Set a goal and save with me!</p>
-<p>Track your savings goal, log every amount and see what’s left each week.</p>
-<p id="error" role="alert"></p><div id="signin"></div>
-<main id="app" hidden>
-  <p id="who"></p>
-  <label>Target ₹ <input id="target" type="number" min="1"></label><br>
-  <label>Per saving ₹ <input id="per" type="number" min="1"></label><br>
-  <button id="set">Update target</button>
-  <h2 id="total"></h2>
-  <progress id="bar"></progress>
-  <p id="rest"></p>
-  <button id="add"></button>
-  <h2>History</h2>
-  <ul id="list"></ul>
-  <button id="out">Sign out</button>
-</main>
-</div>
+:root{color-scheme:dark;--bg:#090711;--panel:#171426;--line:#ffffff18;--muted:#aaa2ba;--violet:#bd98ff;--pink:#ef9acb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f7f2ff;font:500 15px "DM Sans",system-ui,sans-serif;background:radial-gradient(ellipse at 78% 5%,#39245a,transparent 35%),radial-gradient(ellipse at 8% 90%,#29163c,transparent 34%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#d8c4ff 1px,transparent 1px);background-size:58px 58px}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto;position:relative;z-index:1}header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font:800 19px Manrope,system-ui;letter-spacing:-.5px}.brand img{width:42px;height:42px}.brand span{color:var(--violet)}.top-note{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.hero{min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:22px;padding:42px 0 32px}.copy{position:relative;z-index:2}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #bd98ff3b;background:#bd98ff12;border-radius:99px;color:#d8c3ff;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--pink);border-radius:50%;box-shadow:0 0 12px var(--pink)}
+h1{font:800 clamp(42px,6vw,68px)/1.05 Manrope,system-ui;letter-spacing:-.065em;margin:22px 0 16px}h1 em{font-style:normal;color:var(--violet)}.lead{max-width:455px;color:#bdb5cb;line-height:1.8;font-size:16px;margin:0 0 26px}
+.login-card,.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 20px 60px #0005;backdrop-filter:blur(18px)}.login-card{max-width:430px;padding:19px}.login-card strong{font:700 14px Manrope}.login-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0 14px}#signin{min-height:44px}#error{min-height:18px;color:#ff9eae;font-size:12px;line-height:1.5;margin:9px 0 0}
+.art{height:480px;position:relative;display:flex;align-items:center;justify-content:center}.art img{width:min(100%,480px);max-height:480px;object-fit:contain;filter:drop-shadow(0 24px 40px #0009);animation:float 7s ease-in-out infinite}.moon-glow{position:absolute;width:220px;height:220px;right:7%;top:4%;border-radius:50%;background:#a981df;filter:blur(70px);opacity:.28}.spark{position:absolute;color:#dfc8ff;font-size:20px;animation:twinkle 3s ease-in-out infinite}.a{top:18%;left:9%}.b{right:2%;top:48%;animation-delay:1s}.c{bottom:12%;left:18%;animation-delay:2s}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding:0 0 42px}.feature{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:17px;background:#ffffff06;color:var(--muted);font-size:12px}.feature i{width:35px;height:35px;border-radius:12px;background:#bd98ff18;color:var(--violet);display:grid;place-items:center;font-style:normal;font-size:17px}.feature b{display:block;color:#f7f2ff;font-size:12px;margin-bottom:3px}
+main{max-width:760px;margin:48px auto 80px}.dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}.dash-head h1{font-size:clamp(34px,5vw,46px);margin:12px 0 5px}.dash-head p{margin:0;color:var(--muted);font-size:13px}.panel{padding:22px;margin:14px 0;background:linear-gradient(145deg,#191528ed,#100e19ed)}.panel-title{font:700 14px Manrope;margin:0 0 17px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:#ffffff05}.stat small{color:var(--muted);font-size:11px}.stat h2{font:800 clamp(23px,4vw,32px) Manrope;margin:8px 0 0;letter-spacing:-1px}.progress-track{height:8px;border-radius:99px;background:#ffffff13;overflow:hidden;margin:18px 0 10px}.progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#a77af2,#ed9bce);transition:width .8s cubic-bezier(.2,.8,.2,1)}#bar{display:none}#rest{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.field input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#0b0912;color:#fff;outline:none}.field input:focus{border-color:var(--violet);box-shadow:0 0 0 3px #bd98ff18}
+button{cursor:pointer;border-radius:12px;padding:11px 15px;border:1px solid var(--line);background:#ffffff09;color:#fff;font-weight:600;transition:transform .2s,border-color .2s}button:hover{transform:translateY(-1px);border-color:#bd98ff88}.primary{border:0;background:linear-gradient(110deg,#b995ff,#e69aca);color:#180f25;font-weight:800;box-shadow:0 8px 22px #a878d52b}.panel-actions{display:flex;justify-content:flex-end;margin-top:14px}#add{width:100%;margin-top:15px;padding:13px}
+ul{list-style:none;padding:0;margin:0}.history li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;color:#ddd6e9}.history li:last-child{border:0}.history button{padding:7px 10px;font-size:11px;margin-left:5px}.empty{color:var(--muted)!important}
+footer{text-align:center;padding:25px 0 30px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.15em;color:#81778f}[hidden]{display:none!important}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@media(max-width:700px){.wrap{width:calc(100% - 32px)}header{height:68px}.top-note{font-size:9px}.hero{grid-template-columns:1fr;gap:0;padding:24px 0}.art{height:285px;order:0}.art img{width:290px;max-height:285px}.moon-glow{width:150px;height:150px}.copy{order:1}h1{font-size:clamp(43px,12vw,58px);margin-top:17px}.lead{font-size:14px}.features{gap:8px;padding-bottom:30px}.feature{display:block;text-align:center;padding:11px 8px;font-size:10px}.feature i{margin:0 auto 8px}.feature b{font-size:10px}.panel{padding:17px;border-radius:19px}.stats{gap:8px}.stat{padding:14px}.dash-head{align-items:flex-start}}
+@media(max-width:380px){.features{grid-template-columns:1fr}.feature{display:flex;text-align:left}.feature i{margin:0}.fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><div class="wrap">
+<header><div class="brand"><img src="/logo.svg" alt=""><div>Koban <span>Quest</span></div></div><div class="top-note">A little progress, every day ✦</div></header>
+<section class="hero" id="welcome"><div class="copy"><div class="eyebrow"><i class="dot"></i> Your quiet corner to save</div><h1>Small steps.<br><em>Big dreams.</em></h1><p class="lead">Make room for the things you want. Set a goal, save at your own pace, and watch every little step add up.</p>
+<div class="login-card"><strong>Ready when you are.</strong><p>Sign in securely with Google to keep your savings progress connected to your account.</p><div id="signin"></div><p id="error" role="alert" aria-live="polite"></p></div></div>
+<div class="art" aria-label="Moonlit anime girl illustration"><div class="moon-glow"></div><span class="spark a">✦</span><span class="spark b">✧</span><span class="spark c">✦</span><img src="/anime-girl.svg" alt="Anime girl with violet eyes beneath a glowing moon"></div></section>
+<div class="features"><div class="feature"><i>◎</i><div><b>Set your goal</b>Choose what matters</div></div><div class="feature"><i>↗</i><div><b>Track progress</b>Every amount counts</div></div><div class="feature"><i>✦</i><div><b>Celebrate wins</b>One step at a time</div></div></div>
+<main id="app" hidden><div class="dash-head"><div><div class="eyebrow"><i class="dot"></i> Your savings space</div><h1>Welcome back.</h1><p id="who"></p></div><button id="out">Sign out ↗</button></div>
+<section class="panel"><p class="panel-title">Your progress</p><div class="stats"><div class="stat"><small>Total saved</small><h2 id="total"></h2></div><div class="stat"><small>Still to go</small><h2 id="remaining"></h2></div></div><div class="progress-track"><div class="progress-fill" id="progress"></div></div><progress id="bar"></progress><p id="rest"></p></section>
+<section class="panel"><p class="panel-title">Your goal settings</p><div class="fields"><div class="field"><label for="target">Savings goal (₹)</label><input id="target" type="number" min="1" inputmode="numeric"></div><div class="field"><label for="per">Amount per saving (₹)</label><input id="per" type="number" min="1" inputmode="numeric"></div></div><div class="panel-actions"><button class="primary" id="set">Save changes</button></div><button class="primary" id="add"></button></section>
+<section class="panel"><p class="panel-title">Recent activity</p><ul class="history" id="list"></ul></section></main><footer>MADE FOR YOUR LITTLE WINS <span style="color:#c18aff">♥</span></footer></div>
 <script src="https://accounts.google.com/gsi/client"></script>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -56,11 +54,11 @@ progress{width:100%;height:16px;accent-color:#ff8fc0}ul{list-style:none;padding:
 
   async function api(action, method = 'GET', body, id = '') {
     const url = `/api?action=${action}&id=${id}`;
-    const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' },
+    const res = await fetch(url, { method, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
       body: body && JSON.stringify(body) });
     if (!res.ok) {
       $('error').textContent = res.status === 401 ? 'Please sign in.' : 'Not saved. Check the number and try again.';
-      if (res.status === 401) { $('app').hidden = true; $('signin').hidden = false; }
+      if (res.status === 401) { $('app').hidden = true; $('welcome').hidden = false; $('signin').hidden = false; }
       return null;
     }
     $('error').textContent = '';
@@ -76,16 +74,17 @@ progress{width:100%;height:16px;accent-color:#ff8fc0}ul{list-style:none;padding:
 
   function show(s) {
     if (!s) return;
+    $('welcome').hidden = true;
     $('app').hidden = false;
     $('signin').hidden = true;
     $('who').textContent = 'Signed in as ' + s.name;
     $('target').value = s.target;
     $('per').value = s.per;
-    $('total').textContent = rs(s.saved) + ' of ' + rs(s.target);
+    $('total').textContent = rs(s.saved);\n    $('remaining').textContent = rs(s.remaining);
     $('bar').max = s.target;
-    $('bar').value = s.saved;
+    $('bar').value = s.saved;\n    $('progress').style.width = Math.min(100, s.saved / s.target * 100) + '%';
     const pct = s.saved / s.target;
-    $('say').textContent = pct >= 1 ? 'You did it! Legendary saver!' : pct >= 0.5 ? 'Past halfway. Keep going!' : 'Every coin counts. Ganbatte!';
+
     $('rest').textContent = s.remaining
       ? `${rs(s.remaining)} left: ${s.timesLeft} more savings of ${rs(s.per)}, or ${rs(s.perWeek)} a week for ${s.weeksLeft} weeks.`
       : 'Target reached.';
