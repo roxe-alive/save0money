@@ -74,6 +74,7 @@ footer{text-align:center;padding:25px 0 30px;border-top:1px solid var(--line);fo
 
   function show(s) {
     if (!s) return;
+    $('welcome').hidden = true;
     $('app').hidden = false;
     $('signin').hidden = true;
     $('who').textContent = 'Signed in as ' + s.name;
@@ -83,7 +84,7 @@ footer{text-align:center;padding:25px 0 30px;border-top:1px solid var(--line);fo
     $('bar').max = s.target;
     $('bar').value = s.saved;\n    $('progress').style.width = Math.min(100, s.saved / s.target * 100) + '%';
     const pct = s.saved / s.target;
-    $('say').textContent = pct >= 1 ? 'You did it! Legendary saver!' : pct >= 0.5 ? 'Past halfway. Keep going!' : 'Every coin counts. Ganbatte!';
+
     $('rest').textContent = s.remaining
       ? `${rs(s.remaining)} left: ${s.timesLeft} more savings of ${rs(s.per)}, or ${rs(s.perWeek)} a week for ${s.weeksLeft} weeks.`
       : 'Target reached.';
