@@ -80,9 +80,11 @@ footer{text-align:center;padding:25px 0 30px;border-top:1px solid var(--line);fo
     $('who').textContent = 'Signed in as ' + s.name;
     $('target').value = s.target;
     $('per').value = s.per;
-    $('total').textContent = rs(s.saved);\n    $('remaining').textContent = rs(s.remaining);
+    $('total').textContent = rs(s.saved);
+    $('remaining').textContent = rs(s.remaining);
     $('bar').max = s.target;
-    $('bar').value = s.saved;\n    $('progress').style.width = Math.min(100, s.saved / s.target * 100) + '%';
+    $('bar').value = s.saved;
+    $('progress').style.width = Math.min(100, s.saved / s.target * 100) + '%';
     const pct = s.saved / s.target;
 
     $('rest').textContent = s.remaining
