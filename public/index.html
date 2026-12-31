@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koban Quest: anime savings goal tracker</title>
+<meta name="description" content="Free anime-themed savings tracker. Set a money goal, log each saving and see how much is left every week.">
+<link rel="canonical" href="__SITE__/">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="theme-color" content="#1b1140">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Koban Quest: anime savings goal tracker">
+<meta property="og:description" content="Free anime-themed savings tracker. Set a money goal, log each saving and see how much is left every week.">
+<meta property="og:url" content="__SITE__/">
+<meta property="og:image" content="__SITE__/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Koban Quest","url":"__SITE__/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;color:#fff;font:500 16px "M PLUS Rounded 1c",system-ui,sans-serif;background:linear-gradient(#1b1140,#5b2a86 55%,#e0699b) fixed}
+.wrap{max-width:480px;margin:auto;padding:20px 16px;position:relative}
+header{display:flex;gap:12px;align-items:center}h1{margin:0;font-weight:800}
+.bubble,main,li{background:#ffffff1f;border:1px solid #ffffff40;border-radius:18px;padding:14px;backdrop-filter:blur(8px)}
+input,button{font:inherit;border:0;border-radius:12px;padding:10px;margin:4px 0}input{width:8em}
+button{background:#ffd34d;color:#2b1650;font-weight:800;cursor:pointer}#add{width:100%;font-size:1.2rem;box-shadow:0 4px #b8860b}
+progress{width:100%;height:16px;accent-color:#ff8fc0}ul{list-style:none;padding:0}li{margin:8px 0}
+.petal{position:fixed;top:-20px;width:12px;height:9px;background:#ffb7d5;border-radius:80% 0;animation:fall 11s linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+</style></head><body>
+<i class="petal" style="left:8%;animation-delay:0s"></i><i class="petal" style="left:27%;animation-delay:4s"></i><i class="petal" style="left:49%;animation-delay:7s"></i><i class="petal" style="left:68%;animation-delay:2s"></i><i class="petal" style="left:88%;animation-delay:5s"></i>
+<div class="wrap">
+<header><img src="/logo.svg" alt="Koban Quest lucky cat logo" width="72" height="72"><h1>Koban Quest</h1></header>
+<p class="bubble" id="say">Set a goal and save with me!</p>
+<p>Track your savings goal, log every amount and see what’s left each week.</p>
+<p id="error" role="alert"></p><div id="signin"></div>
+<main id="app" hidden>
+  <p id="who"></p>
+  <label>Target ₹ <input id="target" type="number" min="1"></label><br>
+  <label>Per saving ₹ <input id="per" type="number" min="1"></label><br>
+  <button id="set">Update target</button>
+  <h2 id="total"></h2>
+  <progress id="bar"></progress>
+  <p id="rest"></p>
+  <button id="add"></button>
+  <h2>History</h2>
+  <ul id="list"></ul>
+  <button id="out">Sign out</button>
+</main>
+</div>
+<script src="https://accounts.google.com/gsi/client"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const rs = (n) => '₹' + n.toLocaleString('en-IN');
+
+  async function api(action, method = 'GET', body, id = '') {
+    const url = `/api?action=${action}&id=${id}`;
+    const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' },
+      body: body && JSON.stringify(body) });
+    if (!res.ok) {
+      $('error').textContent = res.status === 401 ? 'Please sign in.' : 'Not saved. Check the number and try again.';
+      if (res.status === 401) { $('app').hidden = true; $('signin').hidden = false; }
+      return null;
+    }
+    $('error').textContent = '';
+    return res.json();
+  }
+
+  function button(text, onclick) {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.onclick = onclick;
+    return b;
+  }
+
+  function show(s) {
+    if (!s) return;
+    $('app').hidden = false;
+    $('signin').hidden = true;
+    $('who').textContent = 'Signed in as ' + s.name;
+    $('target').value = s.target;
+    $('per').value = s.per;
+    $('total').textContent = rs(s.saved) + ' of ' + rs(s.target);
+    $('bar').max = s.target;
+    $('bar').value = s.saved;
+    const pct = s.saved / s.target;
+    $('say').textContent = pct >= 1 ? 'You did it! Legendary saver!' : pct >= 0.5 ? 'Past halfway. Keep going!' : 'Every coin counts. Ganbatte!';
+    $('rest').textContent = s.remaining
+      ? `${rs(s.remaining)} left: ${s.timesLeft} more savings of ${rs(s.per)}, or ${rs(s.perWeek)} a week for ${s.weeksLeft} weeks.`
+      : 'Target reached.';
+    $('add').textContent = 'I saved ' + rs(s.per);
+    $('add').onclick = async () => show(await api('savings', 'POST', { amount: s.per }));
+    $('list').replaceChildren(...s.savings.map((x) => {
+      const li = document.createElement('li');
+      li.append(`${x.date}, week ${x.week}: ${rs(x.amount)} `,
+        button('Edit', async () => {
+          const amount = prompt('New amount', x.amount);
+          if (amount !== null) show(await api('savings', 'PUT', { amount: Number(amount) }, x.id));
+        }),
+        button('Delete', async () => {
+          if (confirm('Delete this saving?')) show(await api('savings', 'DELETE', undefined, x.id));
+        }));
+      return li;
+    }));
+  }
+
+  $('set').onclick = async () => show(await api('settings', 'PUT',
+    { target: Number($('target').value), per: Number($('per').value) }));
+  $('out').onclick = async () => { await api('logout', 'POST'); location.reload(); };
+
+  window.onload = async () => {
+    const { clientId } = await api('config');
+    google.accounts.id.initialize({ client_id: clientId,
+      callback: async (r) => show(await api('login', 'POST', { credential: r.credential })) });
+    google.accounts.id.renderButton($('signin'), { theme: 'outline', size: 'large' });
+    show(await api('state'));
+  };
+</script>
+</body></html>
